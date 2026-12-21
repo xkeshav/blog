@@ -59,7 +59,6 @@ To publish a formerly private post, move a sanitized copy into `src/content/blog
 - `src/data/profile.ts`: biography, community stats (snapshot) and profile links
 - `src/data/career.ts`: professional timeline, career highlights and technology stack
 - `src/data/talks.ts`: technical talk descriptions and recording links
-- `public/images/keshav-caricature.webp`: illustrated profile avatar
 - `src/data/toolkit.ts`: topics in the interactive D3 toolkit graph
 - `src/pages/index.astro`: homepage introduction
 - `src/pages/about.astro`: biography and interests

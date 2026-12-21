@@ -438,7 +438,8 @@ em { font-weight: inherit; }
 
 /* Career, talks and illustrated profile. */
 .site-nav { gap: clamp(16px, 2vw, 26px); }
-.profile-caricature { width: 100%; max-width: 240px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin: 0 auto 24px; }
+.profile-mark { display: flex; justify-content: center; align-items: center; width: 84px; height: 84px; border-radius: 19px; background: var(--ink); color: var(--paper); font-size: 3rem; font-weight: 800; letter-spacing: -.11em; line-height: 1; margin-bottom: 24px; }
+.profile-mark span { color: #8db99a; }
 .career-page-section { padding-block: 30px 15px; border-top: 1px solid var(--line); max-width: 930px; }
 .career-timeline { padding: 0; margin: 0; list-style: none; }
 .career-entry { display: grid; grid-template-columns: 180px minmax(0,1fr); column-gap: 32px; position: relative; }
@@ -499,7 +500,6 @@ em { font-weight: inherit; }
 @media (max-width: 680px) {
   .site-nav { gap: 5px; }
   .site-nav a { font-size: .79rem; }
-  .profile-caricature { max-width: 180px; }
   .about-aside { grid-row: 1; }
   .about-prose h2 { font-size: 2rem; }
   .career-page-section { padding-top: 14px; }
