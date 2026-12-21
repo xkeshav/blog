@@ -67,4 +67,14 @@ To publish a formerly private post, move a sanitized copy into `src/content/blog
 
 ## Deploy
 
-Build with `npm run build` and publish `dist/`. Netlify remains the default canonical domain; set `SITE_URL` to your actual custom production URL in the hosting environment if needed. Set the host's Node version to a supported version (Node 24 recommended). No backend or database is required.
+### GitHub Pages (production)
+
+1. In the repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Do not select the old `/docs` branch folder.
+2. Keep the existing custom domain for xkeshav.com and enable HTTPS once GitHub's DNS check succeeds.
+3. Push to `develop`, or open **Actions → Deploy Astro to GitHub Pages → Run workflow** and select `develop`.
+
+The workflow uses the Node version in `.nvmrc`, checks and builds Astro, uploads only `dist/` and deploys with GitHub Pages. The canonical URL, sitemap and RSS use the custom domain returned by GitHub Pages. Because the site uses root-relative URLs, a Pages project subpath without a custom domain is intentionally rejected rather than publishing a broken site.
+
+### Other static hosts
+
+Build with `npm run build` and publish `dist/`. The default canonical domain is `https://www.xkeshav.com/`; set `SITE_URL` in a hosting environment if a different production canonical URL is intended. Keep Node 24 or another supported version. No backend or database is required.
