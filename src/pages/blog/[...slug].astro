@@ -1,0 +1,7 @@
+---
+import { getPublishedPosts, postHref } from '../../utils/posts';
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map(post=>({params:{slug:post.id},props:{href:postHref(post)}}));
+}
+return Astro.redirect(Astro.props.href,301);
+---

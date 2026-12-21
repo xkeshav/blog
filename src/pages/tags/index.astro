@@ -1,32 +1,12 @@
 ---
-import PageLayout from "@/layouts/Base";
-import { getUniqueTagsWithCount } from "@/utils";
-
-import { getAllPosts } from "@/lib/server/post";
-
-import "@/styles/tag.css";
-
-const allPosts = await getAllPosts();
-const allTags = getUniqueTagsWithCount(allPosts);
-
-const meta = {
-  title: "All Tags",
-  description: "A list of all the topics I've written about in my posts",
-};
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPublishedPosts, tagHref } from '../../utils/posts';
+const tags = new Map<string,number>();
+for(const post of await getPublishedPosts()) for(const tag of post.data.tags) tags.set(tag,(tags.get(tag)??0)+1);
+const topics=[...tags.entries()].sort(([a],[b])=>a.localeCompare(b));
 ---
-
-<PageLayout meta={meta}>
-  <h1 class="title mb-6">All Tags</h1>
-  <div class="flex flex-row flex-wrap gap-2 p-4 text-sm leading-6 text-slate-600 lg:max-w-xs">
-    {
-      allTags.map(([tag, val]) => (
-        <span class="pill">
-          <a class="blog-link inline-block" href={`/tags/${tag}/`} title={`View posts with the tag: ${tag}`} data-astro-prefetch>
-            &#35;{tag}
-          </a>
-          <span class="inline-block">- {val}</span>
-        </span>
-      ))
-    }
-  </div>
-</PageLayout>
+<SiteLayout title="Topics" description="Explore all article topics.">
+  <section class="page-intro"><h1>Topics<span class="accent">.</span></h1><p>Browse articles grouped by their subjects.</p></section>
+  <div class="tool-grid page-projects">{topics.map(([tag,count])=><a class="online-card" href={tagHref(tag)}><div class="online-copy"><strong>{tag}</strong><small>{count} {count===1?'article':'articles'}</small></div><span class="online-arrow" aria-hidden="true">→</span></a>)}</div>
+  <section class="closing-panel"><div><h2>Too many topics?</h2><p>Search the writing archive instead.</p></div><a class="button primary" href="/posts/">All writing →</a></section>
+</SiteLayout>

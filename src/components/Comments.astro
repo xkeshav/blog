@@ -1,17 +1,49 @@
-<section class="giscus mx-auto mt-10 w-full"></section>
-
-<script
-  src="https://giscus.app/client.js"
-  data-repo="xkeshav/blog"
-  data-repo-id="R_kgDOJVfHnw"
-  data-category="Blog Post comments"
-  data-category-id="DIC_kwDOJVfHn84CdXUD"
-  data-mapping="url"
-  data-strict="0"
-  data-reactions-enabled="1"
-  data-emit-metadata="0"
-  data-input-position="bottom"
-  data-theme="dark"
-  data-lang="en"
-  crossorigin="anonymous"
-  async></script>
+---
+---
+<section class="comments-section" aria-labelledby="comments-title">
+  <h2 id="comments-title">Discussion</h2>
+  <p>Join the conversation on GitHub. Comments load only when you choose to view them.</p>
+  <button class="button secondary" type="button" id="load-comments" hidden>Load comments</button>
+  <div class="giscus" id="discussion"></div>
+</section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#load-comments');
+  const container = document.querySelector('#discussion');
+  // Avoid creating new discussion threads for branch/preview domains.
+  const isProduction = ['xkeshav.com','www.xkeshav.com'].includes(location.hostname);
+  if (button && container && isProduction) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (container.querySelector('script')) return;
+      button.disabled = true;
+      button.textContent = 'Loading comments…';
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      const attrs = {
+        'data-repo': 'xkeshav/blog',
+        'data-repo-id': 'R_kgDOJVfHnw',
+        'data-category': 'Blog Post comments',
+        'data-category-id': 'DIC_kwDOJVfHn84CdXUD',
+        'data-mapping': 'url',
+        'data-strict': '0',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'bottom',
+        'data-theme': document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+        'data-lang': 'en',
+        'crossorigin': 'anonymous',
+      };
+      for (const [name, value] of Object.entries(attrs)) script.setAttribute(name, value);
+      script.async = true;
+      script.addEventListener('load',()=>{button.hidden = true;});
+      script.addEventListener('error',()=>{script.remove();button.disabled=false;button.textContent='Retry loading comments';});
+      container.append(script);
+    });
+    new MutationObserver(() => {
+      const iframe = container.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+      iframe?.contentWindow?.postMessage({giscus:{setConfig:{theme:document.documentElement.dataset.theme==='dark'?'dark':'light'}}},'https://giscus.app');
+    }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  } else {
+    button?.closest('.comments-section')?.setAttribute('hidden','');
+  }
+</script>

@@ -1,17 +1,5 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import { getFormattedDate } from "@/utils";
-
-type Props = HTMLAttributes<"time"> & {
-  date: Date;
-  dateTimeOptions?: Intl.DateTimeFormatOptions;
-};
-
-const { date, dateTimeOptions, ...attrs } = Astro.props;
-
-const postDate = getFormattedDate(date, dateTimeOptions);
+interface Props { date: Date; }
+const { date } = Astro.props;
 ---
-
-<time datetime={date.toISOString()} {...attrs}>
-  {postDate}
-</time>
+<time datetime={date.toISOString()}>{new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(date)}</time>

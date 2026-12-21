@@ -1,39 +1,15 @@
 ---
-import TalkCard from "@/components/TalkCard.astro";
-import PageLayout from "@/layouts/Base";
-
-const talkList = [
-  {
-    id: "1",
-    date: "2023-10-03",
-    name: "CSS Color Theory",
-    description: " All about CSS colors and its origin to all kind of syntax",
-    repo: "",
-    link: "https://www.youtube.com/watch?v=V_Bvsw9KgYI&t=4553s",
-  },
-  {
-    id: "2",
-    date: "2023-10-04",
-    name: "Deno & JSR",
-    description: "About Deno and JSR ",
-    repo: "",
-    link: "https://www.youtube.com/watch?v=2esXolL-crw",
-  },
-  {
-    id: "3",
-    date: "2023-10-05",
-    name: "VS Code",
-    description: "VS Code tricks and tips for better productivity",
-    repo: "",
-    link: "https://www.youtube.com/watch?v=SjfiRFs6U7E",
-  },
-];
+import SiteLayout from '../layouts/SiteLayout.astro';
+import TalkCards from '../components/TalkCards.astro';
 ---
-
-<PageLayout meta={{ title: "Home" }}>
-  <h1 class="title mb-6">My Talks</h1>
-  <p class="mb-4">Below are the list of few of my talks.</p>
-  <section class="work__section">
-    {talkList.map((talk) => <TalkCard {...talk} />)}
+<SiteLayout title="Talks" description="Technical talks and conference recordings by Keshav Mohta on CSS, JavaScript, Deno, JSR and developer productivity.">
+  <section class="page-intro">
+    <p class="eyebrow">Sharing knowledge</p>
+    <h1>Talks<span class="accent">.</span></h1>
+    <p>I enjoy sharing practical ideas with the developer community, from the fundamentals of the web to emerging tools and better ways of working.</p>
   </section>
-</PageLayout>
+  <section class="site-section talks-page-section" aria-label="Recorded technical talks">
+    <TalkCards />
+  </section>
+  <section class="closing-panel"><div><h2>More notes from my learning journey.</h2><p>Read my articles and explore the experiments behind them.</p></div><a class="button primary" href="/posts/">Explore my writing →</a></section>
+</SiteLayout>

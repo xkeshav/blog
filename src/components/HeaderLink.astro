@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'a'>;
+const { href, class: className, ...props } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const target = typeof href === 'string' ? href.replace(/\/$/, '') || '/' : '';
+const active = target === current || (target !== '/' && current.startsWith(target + '/'));
+---
+<a href={href} class:list={[className, { active }]} aria-current={active ? 'page' : undefined} {...props}><slot /></a>

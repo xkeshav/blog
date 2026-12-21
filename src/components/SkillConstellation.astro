@@ -1,0 +1,189 @@
+---
+import { toolkit } from '../data/toolkit';
+const center = toolkit[0];
+const outer = toolkit.slice(1);
+const particles = [
+  [25, 42, 1.8], [320, 38, 2.2], [42, 157, 2], [332, 146, 1.6],
+  [112, 116, 1.8], [249, 119, 2], [115, 262, 1.4], [245, 267, 2],
+  [32, 255, 1.4], [326, 258, 1.9], [229, 32, 1.2], [136, 29, 1.2],
+];
+---
+<div class="notebook constellation" data-constellation>
+  <div class="notebook-head">
+    <span>MY DEVELOPER TOOLKIT</span>
+    <span class="constellation-spark" aria-hidden="true">✳</span>
+  </div>
+  <h2>My digital <em>universe.</em></h2>
+  <svg class="constellation-graph" viewBox="0 0 360 289" aria-label="My developer toolkit: JavaScript, TypeScript, React, Astro, Python and Node.js">
+    <g class="constellation-orbits" aria-hidden="true">
+      <circle cx="180" cy="145" r="62" />
+      <circle cx="180" cy="145" r="104" />
+      <circle cx="180" cy="145" r="137" />
+    </g>
+    <g class="constellation-particles" aria-hidden="true">
+      {particles.map(([cx, cy, r], i) => <circle cx={cx} cy={cy} r={r} style={'--particle-delay: ' + (i % 6) * 120 + 'ms'} />)}
+    </g>
+    <g aria-hidden="true">
+      {outer.map((node) => <line class="constellation-line" data-constellation-link={node.id} x1={center.x} y1={center.y} x2={node.x} y2={node.y} />)}
+    </g>
+    {toolkit.map((node) => (
+      <g class:list={['skill-node', 'skill-' + node.tone]} data-skill-node={node.id} transform={'translate(' + node.x + ',' + node.y + ')'}>
+        <title>{node.label}</title>
+        <circle class="node-halo" r={node.radius + 5} />
+        <circle class="node-disc" r={node.radius} />
+        <text class="node-short" dominant-baseline="central" text-anchor="middle">{node.short}</text>
+        {node.id !== 'xk' && <text class="node-label" y={node.radius + 15} text-anchor="middle">{node.label}</text>}
+      </g>
+    ))}
+  </svg>
+  <div class="constellation-detail" aria-live="polite" aria-atomic="true">
+    <strong data-skill-name>{center.label}</strong>
+    <p data-skill-description>{center.description}</p>
+  </div>
+  <p class="constellation-hint" data-graph-hint hidden>Select or drag a node to explore.</p>
+  <a href="/about/" class="notebook-link">More about me <span aria-hidden="true">→</span></a>
+</div>
+<script>
+  import { forceSimulation, forceLink, forceCollide, forceX, forceY, type SimulationNodeDatum, type SimulationLinkDatum } from 'd3-force';
+  import { select } from 'd3-selection';
+  import { drag } from 'd3-drag';
+  import { toolkit, type ToolkitNode } from '../data/toolkit';
+
+  interface SkillNode extends ToolkitNode, SimulationNodeDatum {
+    x: number;
+    y: number;
+    anchorX: number;
+    anchorY: number;
+  }
+  interface SkillLink extends SimulationLinkDatum<SkillNode> {
+    source: SkillNode;
+    target: SkillNode;
+  }
+
+  const graph = document.querySelector<HTMLElement>('[data-constellation]');
+  if (graph) {
+    const svg = graph.querySelector<SVGSVGElement>('svg');
+    const name = graph.querySelector<HTMLElement>('[data-skill-name]');
+    const description = graph.querySelector<HTMLElement>('[data-skill-description]');
+    const hint = graph.querySelector<HTMLElement>('[data-graph-hint]');
+    if (svg && name && description && hint) {
+      hint.hidden = false;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const nodes: SkillNode[] = toolkit.map((node) => ({ ...node, anchorX: node.x, anchorY: node.y }));
+      const center = nodes[0];
+      center.fx = center.x;
+      center.fy = center.y;
+      const links: SkillLink[] = nodes.slice(1).map((node) => ({ source: center, target: node }));
+      const nodeSelection = select(svg).selectAll<SVGGElement, SkillNode>('[data-skill-node]').data(nodes);
+      const lineSelection = select(svg).selectAll<SVGLineElement, SkillLink>('[data-constellation-link]').data(links);
+      const boundX = (node: SkillNode, x: number) => Math.max(node.radius + 15, Math.min(345 - node.radius, x));
+      const boundY = (node: SkillNode, y: number) => Math.max(node.radius + 8, Math.min(270 - node.radius + 5, y));
+
+      function render() {
+        for (const node of nodes) {
+          node.x = boundX(node, node.x);
+          node.y = boundY(node, node.y);
+        }
+        nodeSelection.attr('transform', (node) => 'translate(' + node.x + ',' + node.y + ')');
+        lineSelection
+          .attr('x1', (link) => link.source.x).attr('y1', (link) => link.source.y)
+          .attr('x2', (link) => link.target.x).attr('y2', (link) => link.target.y);
+      }
+
+      const simulation = forceSimulation(nodes)
+        .force('links', forceLink<SkillNode, SkillLink>(links).distance((link) => Math.hypot(link.target.anchorX - link.source.anchorX, link.target.anchorY - link.source.anchorY)).strength(0.18))
+        .force('collision', forceCollide<SkillNode>((node) => node.radius + 10).strength(0.85))
+        .force('x', forceX<SkillNode>((node) => node.anchorX).strength(0.28))
+        .force('y', forceY<SkillNode>((node) => node.anchorY).strength(0.28))
+        .alphaDecay(0.13)
+        .velocityDecay(0.43)
+        .on('tick', render)
+        .stop();
+
+      function selectSkill(node: SkillNode) {
+        if (!name || !description) return;
+        name.textContent = node.label;
+        description.textContent = node.description;
+        nodeSelection.attr('aria-pressed', (item) => String(item.id === node.id)).classed('is-selected', (item) => item.id === node.id);
+        lineSelection.classed('is-selected', (link) => link.target.id === node.id);
+      }
+
+      nodeSelection
+        .attr('tabindex', 0)
+        .attr('role', 'button')
+        .attr('aria-label', (node) => node.label)
+        .on('click', (_, node) => selectSkill(node))
+        .on('keydown', (event: KeyboardEvent, node) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectSkill(node);
+          }
+        });
+
+      // Drags are direct user-driven movement. Reduced motion skips automatic settling.
+      nodeSelection.filter((node) => node.id !== 'xk').call(drag<SVGGElement, SkillNode>()
+        .container(svg)
+        .on('start', (event, node) => {
+          selectSkill(node);
+          node.fx = node.x;
+          node.fy = node.y;
+          if (!reduced.matches && !event.active) simulation.alphaTarget(0.2).restart();
+        })
+        .on('drag', (event, node) => {
+          node.x = node.fx = boundX(node, event.x);
+          node.y = node.fy = boundY(node, event.y);
+          render();
+        })
+        .on('end', (event, node) => {
+          node.fx = null;
+          node.fy = null;
+          if (!event.active) simulation.alphaTarget(0);
+          if (!reduced.matches) simulation.alpha(0.5).restart();
+        }));
+
+      selectSkill(center);
+      render();
+      if (!reduced.matches) simulation.alpha(0.45).restart();
+      reduced.addEventListener('change', () => {
+        if (reduced.matches) simulation.stop();
+      });
+    }
+  }
+</script>
+<style>
+  .constellation { padding-bottom: 20px; }
+  .constellation .notebook-head { gap: 8px; }
+  .constellation-spark { font-size: 30px; color: var(--accent); line-height: 1; }
+  .constellation h2 { font-size: clamp(1.95rem, 2.6vw, 2.4rem); margin: 17px 0 3px; }
+  .constellation h2 em { color: var(--accent); }
+  .constellation-graph { display: block; width: 100%; height: auto; overflow: visible; margin-inline: auto; }
+  .constellation-orbits { fill: none; stroke: var(--line); stroke-dasharray: 2 5; stroke-width: .8; }
+  .constellation-particles { fill: var(--accent); opacity: .55; }
+  .constellation-particles circle { animation: particle-glow 2.2s ease-in-out var(--particle-delay) 1 both; }
+  .constellation-line { stroke: var(--line); stroke-width: 1.4; }
+  .constellation-line.is-selected { stroke: var(--accent); stroke-width: 2.3; }
+  .skill-node { cursor: pointer; touch-action: none; outline: none; }
+  .skill-node:not(.skill-center) { cursor: grab; }
+  .skill-node:active { cursor: grabbing; }
+  .node-halo { fill: transparent; stroke: transparent; stroke-width: 1.5; }
+  .node-disc { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+  .node-short, .node-label { fill: var(--ink); font-family: var(--sans); pointer-events: none; }
+  .node-short { font-weight: 800; font-size: 14px; }
+  .node-label { font-size: 12px; font-weight: 700; fill: var(--muted); }
+  .skill-center .node-disc { fill: var(--ink); stroke: var(--ink); }
+  .skill-center .node-short { fill: var(--paper); font-size: 24px; letter-spacing: -.1em; font-weight: 800; }
+  .skill-amber .node-disc { fill: #f5e9bc; stroke: #dfc87c; }
+  .skill-blue .node-disc { fill: #dceaf4; stroke: #a9c7d6; }
+  .skill-teal .node-disc { fill: #d7eeea; stroke: #9ccac3; }
+  .skill-rose .node-disc { fill: #f2dfd7; stroke: #d7b7ab; }
+  .skill-green .node-disc { fill: #e1ebd6; stroke: #b2c79b; }
+  .skill-node:not(.skill-center) .node-short { fill: #253830; }
+  .skill-node:hover .node-halo, .skill-node.is-selected .node-halo, .skill-node:focus-visible .node-halo { stroke: var(--accent); }
+  .skill-node.is-selected .node-label { fill: var(--accent); }
+  .constellation-detail { min-height: 86px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); padding: 13px 15px; }
+  .constellation-detail strong { display: block; font-size: .88rem; }
+  .constellation-detail p { font-size: .78rem; color: var(--muted); line-height: 1.6; margin-top: 4px; }
+  .constellation-hint { color: var(--muted); font-size: .68rem; margin-block: 10px 13px; text-align: center; }
+  @keyframes particle-glow { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .constellation-particles circle { animation: none; } }
+</style>

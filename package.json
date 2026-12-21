@@ -1,89 +1,45 @@
 {
   "name": "xkeshav-portfolio",
-  "displayName": "xkeshav.com",
-  "description": "This is a xkeshav.com repository.",
-  "private": false,
-  "publisher": "@xkeshav",
-  "homepage": "https://github.com/xkeshav/blog/blob/main/README.md",
-  "license": "SEE LICENSE IN LICENSE",
-  "bugs": {
-    "url": "https://github.com/xkeshav/blog/issues",
-    "email": "xkeshav@gmail.com"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/xkeshav/blog.git"
-  },
-  "keywords": [
-    "xkeshav",
-    "personal",
-    "blog",
-    "Keshav Mohta",
-    "portfolio"
-  ],
-  "author": {
-    "name": "Keshav Mohta",
-    "email": "xkeshav@gmail.com"
-  },
-  "contributors": [],
+  "type": "module",
   "version": "1.8.5",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "postbuild": "pagefind --site dist",
     "preview": "astro preview",
-    "format": "prettier -w --cache . && prettier -w --cache **/*.astro",
+    "astro": "astro",
+    "new:post": "node scripts/new-post.mjs",
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/mdx": "4.0.3",
-    "@astrojs/partytown": "2.1.4",
-    "@astrojs/rss": "^4.0.1",
-    "@astrojs/sitemap": "3.4.1",
-    "@astrojs/tailwind": "^5.0.3",
-    "astro": "5.4.1",
-    "astro-expressive-code": "^0.41.5",
-    "astro-icon": "^1.1.1",
-    "marked": "^15.0.6",
-    "rehype-external-links": "^3.0.0",
-    "satori": "^0.10.11",
-    "satori-html": "^0.3.2",
-    "sharp": "^0.33.0"
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "astro": "7.5.2",
+    "d3-drag": "3.0.1",
+    "d3-force": "3.0.1",
+    "d3-selection": "3.0.1",
+    "sharp": "0.35.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.3.1",
-    "@iconify-json/mdi": "^1.1.66",
-    "@iconify/json": "^2.2.208",
-    "@pagefind/default-ui": "^1.0.4",
-    "@resvg/resvg-js": "^2.6.0",
-    "@tailwindcss/aspect-ratio": "^0.4.2",
-    "@tailwindcss/typography": "^0.5.10",
-    "@types/eslint": "^8.44.8",
-    "@types/prettier": "^3.0.0",
-    "@typescript-eslint/eslint-plugin": "^6.13.2",
-    "@typescript-eslint/parser": "^6.13.2",
-    "astro-eslint-parser": "^0.16.0",
-    "autoprefixer": "^10.4.16",
-    "eslint": "^8.55.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-import-resolver-typescript": "^3.6.1",
-    "eslint-plugin-astro": "^0.30.0",
-    "eslint-plugin-import": "^2.29.0",
-    "eslint-plugin-jsx-a11y": "^6.8.0",
-    "eslint-plugin-prettier": "^5.0.1",
-    "mdast-util-to-string": "^4.0.0",
-    "pagefind": "^1.0.4",
-    "postcss": "^8.4.32",
-    "postcss-html": "^1.5.0",
-    "postcss-import": "^15.1.0",
-    "prettier": "^3.1.0",
-    "prettier-plugin-astro": "0.12.2",
-    "prettier-plugin-tailwindcss": "^0.5.9",
-    "reading-time": "^1.5.0",
-    "remark-unwrap-images": "^4.0.0",
-    "tailwindcss": "^3.3.6",
-    "typescript": "^5.3.3"
+    "@astrojs/check": "0.9.12",
+    "@types/d3-drag": "3.0.7",
+    "@types/d3-force": "3.0.10",
+    "@types/d3-selection": "3.0.14",
+    "typescript": "6.0.3"
   },
-  "packageManager": "npm@10.2.5"
+  "description": "Personal website and technical writing by Keshav Mohta.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xkeshav/blog.git"
+  },
+  "homepage": "https://xkeshav.com/",
+  "author": "Keshav Mohta"
 }
