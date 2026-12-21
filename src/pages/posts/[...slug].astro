@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BlogPost from '../../layouts/BlogPost.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import WritingArchive from '../../components/WritingArchive.astro';
+import { getReadablePosts, getPublishedPosts, type Post } from '../../utils/posts';
+type Props = { post: Post; page?: never } | { post?: never; page: { number: number; posts: Post[]; previous: string; next?: string } };
+export const getStaticPaths = (async () => {
+  const posts = await getReadablePosts();
+  const routes: {params:{slug:string}, props:Props}[] = posts.map(post => ({params:{slug:post.id},props:{post}}));
+  const size = 15;
+  const total = Math.ceil(posts.length/size);
+  for(let number=2;number<=total;number++){
+    routes.push({params:{slug:String(number)},props:{page:{number,posts:posts.slice((number-1)*size,number*size),previous:number===2?'/posts/':'/posts/'+(number-1)+'/',next:number<total?'/posts/'+(number+1)+'/':undefined}}});
+  }
+  return routes;
+}) satisfies GetStaticPaths;
+const { post, page } = Astro.props as Props;
+const rendered = post ? await render(post) : undefined;
+const related = post ? (await getPublishedPosts()).filter((item) => item.id !== post.id) : [];
+const matching = post ? related.filter((item) => item.data.tags.some((tag) => post.data.tags.includes(tag))) : [];
+const recommendations = [...matching, ...related.filter((item) => !matching.includes(item))].slice(0, 2);
+---
+{post && rendered ? <BlogPost post={post} headings={rendered.headings} related={recommendations}><rendered.Content /></BlogPost> : page && <SiteLayout title={'Writing — page '+page.number} description="Explore older articles." noindex><WritingArchive posts={page.posts} heading={'Writing — page '+page.number} description="Older articles from the archive." previous={page.previous} next={page.next} /></SiteLayout>}

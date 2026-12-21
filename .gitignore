@@ -1,6 +1,7 @@
 # build output
 dist/
-.output/
+# generated types
+.astro/
 
 # dependencies
 node_modules/
@@ -19,7 +20,10 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# misc
-*.pem
+# Confidential writing (never commit/publish)
+.private-posts/
+
+# Additional original production ignore rules
+.output/
 .cache
-.astro
+*.pem

@@ -1,0 +1,23 @@
+---
+import { projects } from '../data/projects';
+type Props = { project: (typeof projects)[number] };
+const { project } = Astro.props;
+---
+<article class="project-card">
+  <a class:list={['project-art', project.style]} href={project.href} aria-label={'Explore ' + project.name}>
+    {project.style === 'textile' ? (
+      <div class="fabric-art" aria-hidden="true"><span>thread<span>zip</span></span><i></i><i></i><i></i></div>
+    ) : project.style === 'learn' ? (
+      <div class="letter-art" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+    ) : (
+      <div class="vector-art" aria-hidden="true"><div class="vector-window"><span>•••</span><div class="vector-row"><i></i><i></i><i></i></div><div class="vector-row"><i></i><i></i><i></i></div><div class="vector-row"><i></i><i></i><i></i></div></div><span class="vector-mark">[ ]</span></div>
+    )}
+    <span class="project-arrow" aria-hidden="true">→</span>
+  </a>
+  <div class="project-copy">
+    <p class="eyebrow">{project.category}</p>
+    <h3><a href={project.href}>{project.name}</a></h3>
+    <p>{project.description}</p>
+    <ul class="tag-list" aria-label="Technologies">{project.stack.map((tech) => <li>{tech}</li>)}</ul>
+  </div>
+</article>

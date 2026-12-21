@@ -1,0 +1,23 @@
+---
+import type { Post } from '../utils/posts';
+import { isPublished, postHref, readingTime, tagHref } from '../utils/posts';
+import FormattedDate from './FormattedDate.astro';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const { title, description, pubDate, tags, draft, private: isPrivate } = post.data;
+---
+<article class="post-card" data-post data-search={[title, description, ...tags].join(' ').toLowerCase()} data-tags={JSON.stringify(tags)}>
+  <div class="post-meta">
+    <FormattedDate date={pubDate} />
+    <span aria-hidden="true">·</span><span>{readingTime(post)} min read</span>
+    {!isPublished(post) && <span class="preview-badge">{isPrivate ? 'Private preview' : draft ? 'Draft' : 'Scheduled'}</span>}
+  </div>
+  <div class="post-card-content">
+    <div>
+      <h3><a href={postHref(post)}>{title}</a></h3>
+      <p>{description}</p>
+    </div>
+    <a class="post-arrow" href={postHref(post)} aria-label={'Read ' + title}>→</a>
+  </div>
+  {tags.length > 0 && <ul class="tag-list" aria-label="Topics">{tags.map((tag) => <li><a href={tagHref(tag)}>{tag}</a></li>)}</ul>}
+</article>

@@ -1,47 +1,61 @@
 ---
-import SocialList from "@/components/SocialList.astro";
-import PostPreview from "@/components/blog/PostPreview.astro";
-import PageLayout from "@/layouts/Base";
-import { sortMDByDate } from "@/utils";
-import { getAllPosts } from "src/lib/server/post";
-
-const MAX_POSTS = 10;
-const allPosts = await getAllPosts();
-const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS);
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SkillConstellation from '../components/SkillConstellation.astro';
+import CommunityStats from '../components/CommunityStats.astro';
+import TalkCards from '../components/TalkCards.astro';
+import { profile } from '../data/profile';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPublishedPosts } from '../utils/posts';
+import { projects } from '../data/projects';
+const posts = await getPublishedPosts();
+const latest = posts.slice(0, 3);
 ---
+<SiteLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <section class="hero">
+    <div class="hero-intro">
+      <p class="eyebrow hero-kicker"><span class="status-dot"></span> Hello, I'm Keshav Mohta</p>
+      <h1>Building for<br class="desktop-break" /> the web.<br /><em>Learning always.</em></h1>
+      <p class="hero-description">I'm a software engineer from Rajasthan, India. Building for the web since 2009, sharing what I learn, and making tools that help people.</p>
+      <div class="hero-links">
+        <a class="button primary" href="/posts/">Explore my writing <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="/work/">View projects <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <aside class="hero-aside">
+      <SkillConstellation />
+      <div class="hero-location"><span aria-hidden="true">⌖</span> From {profile.hometown} <span class="hero-location-divider"></span> India</div>
+    </aside>
+  </section>
 
-<style>
-  ul {
-    margin-bottom: 1rem;
-  }
-  li {
-    height: max-content;
-    border-inline: 1px dashed green;
-    align-items: stretch;
-    padding: 1rem;
-    font-size: large;
-    outline: 0.25rem solid grey;
-    outline-offset: 0.5rem;
-    margin-block: 2rem;
-  }
-</style>
-<PageLayout meta={{ title: "Home" }}>
-  <section>
-    <h1 class="title mb-6">Hello!</h1>
-    <p class="mb-4">Welcome to arriving at my corner of the internet.</p>
-    <SocialList />
+  <section class="site-section" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">What I'm building</p><h2 id="projects-title">Selected projects</h2></div>
+      <a class="text-link" href="/work/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
   </section>
-  <section aria-label="Blog post list" class="mt-16">
-    <h2 class="mb-4 text-xl text-sky-400/100 underline underline-offset-2"><a href="/posts">Posts</a></h2>
-    <ul class="space-y-4 sm:space-y-2">
-      {
-        allPostsByDate.map((p) => (
-          <li class="flex flex-col gap-x-2 sm:flex-row">
-            <PostPreview post={p} />
-          </li>
-        ))
-      }
-    </ul>
-    <a href="/posts"> Read More ⇾</a>
+
+  <CommunityStats />
+
+  <section class="site-section" aria-labelledby="talks-title">
+    <div class="section-heading">
+      <div><h2 id="talks-title">Technical talks</h2></div>
+      <a class="text-link" href="/talks/">All talks <span aria-hidden="true">→</span></a>
+    </div>
+    <TalkCards />
   </section>
-</PageLayout>
+
+  <section class="site-section writing-section" aria-labelledby="writing-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">Notes from the journey</p><h2 id="writing-title">Latest writing</h2></div>
+      <a class="text-link" href="/posts/">All articles <span aria-hidden="true">→</span></a>
+    </div>
+    {latest.length ? <div class="post-list">{latest.map((post) => <PostCard post={post} />)}</div> : <p>New writing will appear here when it's published.</p>}
+  </section>
+  <section class="closing-panel">
+    <div><h2>Good things happen<br />when we stay curious.</h2><p>Find me on GitHub or follow new writing via RSS.</p></div>
+    <div class="closing-links"><a class="button primary" href="https://github.com/xkeshav">GitHub →</a><a class="button secondary" href="/rss.xml">Subscribe via RSS</a></div>
+  </section>
+</SiteLayout>

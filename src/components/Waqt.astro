@@ -1,20 +1,22 @@
 ---
 const { date } = Astro.props;
-import { fullEnglish, fullHindi } from "../utils/constants";
+import { fullEnglish } from '../utils/constants';
 
-const fullDate = new Intl.DateTimeFormat("en-us", fullEnglish);
-const samay = new Intl.DateTimeFormat("hi", fullHindi); // TODO: hindi name display
+//console.log({ fullEnglish }); display in terminla; not on browser
+
+const fullDate = new Intl.DateTimeFormat('en-us', fullEnglish);
+//const samay = new Intl.DateTimeFormat(hindi, styleOption); // TODO: hindi name display
 ---
 
 <time datetime={date.toISOString()}>
   <p>{fullDate.format(date)}</p>
-  <p>{samay.format(date)}</p>
 </time>
 <style>
   p {
     display: inline-block;
-    color: #ded5bc;
-    font-weight: 300;
+    background-color: #daccec;
+    color: #171205;
+    font-weight: 400;
     padding-inline: 0.25rem;
   }
 </style>
