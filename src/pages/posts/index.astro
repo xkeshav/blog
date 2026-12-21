@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import WritingArchive from '../../components/WritingArchive.astro';
+import { getReadablePosts } from '../../utils/posts';
+const posts = await getReadablePosts();
+---
+<SiteLayout title="Writing" description="Technical articles, experiments and notes about software engineering, JavaScript and the web.">
+  <WritingArchive posts={posts} />
+</SiteLayout>

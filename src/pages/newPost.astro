@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Write a post" description="Prepare and download a Markdown draft." noindex>
+  <section class="page-intro"><h1>Write a post<span class="accent">.</span></h1><p>Prepare a Markdown draft and download it to edit locally. No content is sent to the server.</p></section>
+  <form id="draft-form" class="writer-form">
+    <label>Title <input name="title" required maxlength="160" /></label>
+    <label>Description <input name="description" required /></label>
+    <label>Tags (comma separated) <input name="tags" /></label>
+    <label>Article <textarea name="body" rows="16" required placeholder="## Introduction"></textarea></label>
+    <label class="writer-check"><input type="checkbox" name="private" /> Private notes — keep this file outside the public repository.</label>
+    <div><button class="button primary" type="submit">Download draft</button></div>
+    <p class="writer-note" role="status">Save public drafts in src/content/post/. Set draft: false only when ready to commit and publish.</p>
+  </form>
+</SiteLayout>
+<script>
+const form = document.querySelector<HTMLFormElement>('#draft-form');
+form?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const title = String(data.get('title') ?? '').trim();
+  const slug = title.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'');
+  if (!slug) return;
+  const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const privatePost = data.has('private');
+  const tags = String(data.get('tags') ?? '').split(',').map((tag)=>tag.trim()).filter(Boolean);
+  const markdown = ['---','title: '+JSON.stringify(title),'description: '+JSON.stringify(String(data.get('description'))),'pubDate: '+JSON.stringify(date),'tags: '+JSON.stringify(tags),'draft: true', ...(privatePost?['private: true']:[]),'---','',String(data.get('body')),''].join('\n');
+  const url = URL.createObjectURL(new Blob([markdown],{type:'text/markdown;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href=url; link.download=slug+'.md'; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const note=form.querySelector('.writer-note');
+  if(note)note.textContent=privatePost?'Private draft downloaded. Keep it in .private-posts/ or outside the repository.':'Draft downloaded. Place the file in src/content/post/ and review before committing.';
+});
+</script>

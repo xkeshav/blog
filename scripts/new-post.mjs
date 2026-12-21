@@ -16,7 +16,7 @@ if (!slug) {
   process.exit(1);
 }
 const root = fileURLToPath(new URL('..', import.meta.url));
-const directory = resolve(root, isPrivate ? '.private-posts' : 'src/content/blog');
+const directory = resolve(root, isPrivate ? '.private-posts' : 'src/content/post');
 const path = resolve(directory, slug + '.md');
 const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const template = [

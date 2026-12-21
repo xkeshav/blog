@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # Confidential writing (never commit/publish)
 .private-posts/
+
+# Additional original production ignore rules
+.output/
+.cache
+*.pem

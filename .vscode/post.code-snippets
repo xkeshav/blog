@@ -1,0 +1,17 @@
+{
+  "blog front matter": {
+    "scope": "markdown, mdx",
+    "prefix": "fmbg",
+    "body": [
+      "---",
+      "title: \"${1:${TM_FILENAME_BASE/(^\\w*)|(-)/${1:/pascalcase}${2:+ }/g}}\"",
+      "description: \"${2:description}\"",
+      "publishDate: \"$CURRENT_DATE $CURRENT_MONTH_NAME_SHORT $CURRENT_YEAR\"",
+      "tags: [\"blog\"]",
+      "draft: true",
+      "---",
+      "$0",
+    ],
+    "description": "Creates an front matter boilarplate to write blog content",
+  },
+}

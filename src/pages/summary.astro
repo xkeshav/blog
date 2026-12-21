@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { Content as CareerSummary } from '../components/career-summary.md';
+---
+<SiteLayout title="Career summary" description="Detailed career summary of Keshav Mohta.">
+  <section class="page-intro"><h1>Career summary<span class="accent">.</span></h1><p>Detailed professional experience and responsibilities.</p><a class="text-link" href="/career/">View career timeline →</a></section>
+  <article class="prose legacy-summary"><CareerSummary /></article>
+</SiteLayout>

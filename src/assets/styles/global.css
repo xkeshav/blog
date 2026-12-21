@@ -518,3 +518,35 @@ em { font-weight: inherit; }
   .site-nav { gap: 4px; }
   .site-nav a { font-size: .71rem; }
 }
+
+/* Original production routes and writing utilities. */
+.legacy-summary { padding-block: 16px 60px; max-width: 790px; }
+.legacy-summary > h1:first-child { display: none; }
+.article-screenshot { margin: 2em 0; }
+.article-screenshot img { width: auto; max-width: 100%; border-radius: 10px; }
+.article-screenshot figcaption { font: .8rem var(--sans); color: var(--muted); text-align: center; margin-top: 8px; }
+.capital-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 64px; }
+.capital-card, .tool-card { padding: 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; }
+.capital-card summary { cursor: pointer; font-weight: 750; }
+.capital-card p { color: var(--accent); padding-top: 8px; }
+.tool-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.tool-card p { color: var(--muted); margin: 8px 0 15px; }
+.tool-card a { color: var(--accent); text-decoration: none; }
+.writer-form { display: grid; gap: 18px; max-width: 790px; margin-bottom: 64px; }
+.writer-form label { display: grid; gap: 7px; font-weight: 750; }
+.writer-form input:not([type=checkbox]), .writer-form textarea, .topic-select { border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; background: var(--surface); color: var(--ink); font: inherit; min-width: 0; }
+.writer-form textarea { font-family: var(--mono); resize: vertical; }
+.writer-form .writer-check { display: flex; align-items: flex-start; }
+.writer-note { color: var(--muted); font-size: .87rem; }
+.archive-navigation { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+.archive-navigation a { color: var(--accent); font-weight: 750; }
+.topic-select { max-width: 100%; width: 100%; }
+@media(max-width:680px) { .capital-grid,.tool-grid { grid-template-columns: 1fr; } }
+
+.post-card .tag-list a { text-decoration: none; }
+.post-card .tag-list a:hover { color: var(--accent); text-decoration: underline; }
+
+.comments-section { max-width: 790px; margin: 32px auto; padding: 25px; border: 1px solid var(--line); background: var(--surface); border-radius: 13px; }
+.comments-section h2 { font-size: 1.8rem; }
+.comments-section p { color: var(--muted); margin-block: 10px 18px; }
+.comments-section .giscus { margin-top: 14px; }

@@ -2,7 +2,7 @@ name: Validate website
 on:
   pull_request:
   push:
-    branches: [develop]
+    branches: [main, develop]
 
 permissions:
   contents: read

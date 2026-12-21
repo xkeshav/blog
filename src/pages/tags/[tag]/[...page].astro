@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import WritingArchive from '../../../components/WritingArchive.astro';
+import { getPublishedPosts, type Post } from '../../../utils/posts';
+import type { GetStaticPaths, Page } from 'astro';
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPublishedPosts();
+  const tags = [...new Set(posts.flatMap(post=>post.data.tags))];
+  return tags.flatMap(tag=>paginate(posts.filter(post=>post.data.tags.includes(tag)),{params:{tag},pageSize:10}));
+}) satisfies GetStaticPaths;
+const { page } = Astro.props as { page: Page<Post> };
+const tag = Astro.params.tag ?? '';
+---
+<SiteLayout title={'Topic: '+tag} description={'Articles about '+tag+'.'}>
+  <WritingArchive posts={page.data} heading={tag} description={'Writing about '+tag+'.'} previous={page.url.prev} next={page.url.next} />
+</SiteLayout>

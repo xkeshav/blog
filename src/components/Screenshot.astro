@@ -1,0 +1,5 @@
+---
+interface Props { name: string; alt: string }
+const {name, alt} = Astro.props;
+---
+<figure class="article-screenshot"><img src={`/assets/images/${name}`} alt={alt} loading="lazy" /><figcaption>{alt}</figcaption></figure>

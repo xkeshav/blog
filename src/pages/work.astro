@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
+import { workList } from '../data/original-work';
 ---
 <SiteLayout title="Projects" description="Software projects and experiments by Keshav Mohta.">
   <section class="page-intro">
@@ -12,6 +13,7 @@ import { projects } from '../data/projects';
   <section aria-label="Selected projects" class="project-grid page-projects">
     {projects.map((project) => <ProjectCard project={project} />)}
   </section>
+  <section class="site-section" aria-labelledby="tools-title"><div class="section-heading"><div><h2 id="tools-title">Open-source tools &amp; packages</h2></div></div><div class="tool-grid">{workList.map((tool) => <article class="tool-card"><h3><a href={tool.link}>{tool.name}</a></h3><p>{tool.description}</p><ul class="tag-list">{tool.tag.split(',').map(t => <li>{t.trim()}</li>)}</ul></article>)}</div></section>
   <section class="closing-panel">
     <div><h2>There's always another idea.</h2><p>Explore more experiments and open-source code on GitHub.</p></div>
     <a class="button primary" href="https://github.com/xkeshav">Explore GitHub →</a>

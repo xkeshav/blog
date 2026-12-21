@@ -8,7 +8,7 @@ export function isPublished(post: Post) {
 
 export async function getPublishedPosts() {
   return (await getCollection('blog', isPublished)).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    (a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf()
   );
 }
 
@@ -17,12 +17,14 @@ export async function getPublishedPosts() {
 export async function getReadablePosts() {
   if (!import.meta.env.DEV) return getPublishedPosts();
   return (await getCollection('blog')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    (a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf()
   );
 }
 
+export function tagHref(tag: string) { return '/tags/' + encodeURIComponent(tag) + '/'; }
+
 export function postHref(post: Post) {
-  return '/blog/' + post.id + '/';
+  return '/posts/' + post.id + '/';
 }
 
 export function readingTime(post: Post) {

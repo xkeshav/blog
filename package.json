@@ -1,7 +1,7 @@
 {
-  "name": "xkeshav-blog",
+  "name": "xkeshav-portfolio",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.8.5",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -20,7 +20,8 @@
     "astro": "7.5.2",
     "d3-drag": "3.0.1",
     "d3-force": "3.0.1",
-    "d3-selection": "3.0.1"
+    "d3-selection": "3.0.1",
+    "sharp": "0.35.6"
   },
   "private": true,
   "engines": {
@@ -32,5 +33,13 @@
     "@types/d3-force": "3.0.10",
     "@types/d3-selection": "3.0.14",
     "typescript": "6.0.3"
-  }
+  },
+  "description": "Personal website and technical writing by Keshav Mohta.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xkeshav/blog.git"
+  },
+  "homepage": "https://xkeshav.com/",
+  "author": "Keshav Mohta"
 }

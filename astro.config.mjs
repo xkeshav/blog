@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://www.xkeshav.com/',
+  site: process.env.SITE_URL || 'https://xkeshav.com/',
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {

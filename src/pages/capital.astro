@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { state_list } from '../data/original-work';
+---
+<SiteLayout title="States and capitals" description="Explore Indian states and capitals.">
+  <section class="page-intro"><h1>States &amp; capitals<span class="accent">.</span></h1><p>Choose a state or territory to reveal its capital.</p></section>
+  <div class="capital-grid">
+    {state_list.map(({ state, capital }) => <details class="capital-card"><summary>{state}</summary><p>{capital}</p></details>)}
+  </div>
+</SiteLayout>
