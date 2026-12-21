@@ -1,54 +1,60 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
-import { getCollection } from 'astro:content';
-import FormattedDate from '../../components/FormattedDate.astro';
-
-const posts = (await getCollection('blog')).sort(
-	(a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
-);
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getReadablePosts, isPublished } from '../../utils/posts';
+const posts = await getReadablePosts();
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a,b) => a.localeCompare(b));
+const publishedCount = posts.filter(isPublished).length;
 ---
-
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			ul {
-				list-style-type: none;
-				padding: unset;
-			}
-			ul li {
-				display: flex;
-			}
-			ul li :global(time) {
-				flex: 0 0 130px;
-				font-style: italic;
-				color: #595959;
-			}
-			ul li a:visited {
-				color: #8e32dc;
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<FormattedDate date={post.data.pubDate} />
-								<a href={`/blog/${post.slug}/`}>{post.data.title}</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+<SiteLayout title="Writing" description="Technical articles, experiments and notes about software engineering, JavaScript and the web.">
+  <section class="page-intro">
+    <p class="eyebrow">The personal notebook</p>
+    <h1>Writing<span class="accent">.</span></h1>
+    <p>Things I've learned, problems I've solved, and ideas I'm still exploring. Notes from a lifelong journey of learning and building.</p>
+  </section>
+  {import.meta.env.DEV && posts.length !== publishedCount && <p class="preview-notice">Local preview: unpublished posts are visible here only in development.</p>}
+  <section class="blog-tools" aria-label="Filter articles">
+    <div class="search-field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+      <label class="sr-only" for="article-search">Search articles</label>
+      <input id="article-search" type="search" placeholder="Search articles..." autocomplete="off" disabled />
+    </div>
+    <div class="filter-tags" aria-label="Filter by topic">
+      <button type="button" data-topic="" aria-pressed="true" disabled>All</button>
+      {tags.map((tag) => <button type="button" data-topic={tag} aria-pressed="false" disabled>{tag}</button>)}
+    </div>
+  </section>
+  <div class="results-heading"><p id="results-count" aria-live="polite">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</p><a class="text-link" href="/rss.xml">RSS feed →</a></div>
+  <div class="post-list" id="article-list">{posts.map((post) => <PostCard post={post} />)}</div>
+  <div class="empty-state" id="no-results" hidden={posts.length !== 0}><h2>No articles found</h2><p>Try a different search or choose another topic.</p></div>
+</SiteLayout>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#article-search');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+  const articles = [...document.querySelectorAll<HTMLElement>('[data-post]')];
+  const count = document.querySelector('#results-count');
+  const empty = document.querySelector<HTMLElement>('#no-results');
+  let topic = '';
+  function filterArticles() {
+    let matches = 0;
+    const query = input?.value.trim().toLowerCase() ?? '';
+    for (const article of articles) {
+      const tags: string[] = JSON.parse(article.dataset.tags ?? '[]');
+      const visible = (!topic || tags.includes(topic)) && (article.dataset.search ?? '').includes(query);
+      article.hidden = !visible;
+      if (visible) matches++;
+    }
+    if (count) count.textContent = matches + (matches === 1 ? ' article' : ' articles');
+    if (empty) empty.hidden = matches !== 0;
+  }
+  if (input) input.disabled = false;
+  input?.addEventListener('input', filterArticles);
+  for (const button of buttons) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      topic = button.dataset.topic ?? '';
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      filterArticles();
+    });
+  }
+</script>

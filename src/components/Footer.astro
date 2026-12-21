@@ -1,8 +1,21 @@
 ---
-const today = new Date();
-const name = 'Keshav Mohta'
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
 ---
-
-<footer>
-	&copy; {today.getFullYear()} {name}. All rights reserved.
+<footer class="site-footer shell">
+  <div>
+    <a class="footer-brand" href="/">Keshav Mohta<span>.</span></a>
+    <p>Building, learning &amp; sharing from India.</p>
+  </div>
+  <div class="footer-right">
+    <nav aria-label="Footer navigation">
+      <a href="https://github.com/xkeshav">GitHub →</a>
+      <a href={profile.stackOverflow.url}>Stack Overflow →</a>
+      <a href="/rss.xml">RSS →</a>
+      <a href="/career/">Career</a>
+      <a href="/talks/">Talks</a>
+      <a href="/about/">About</a>
+    </nav>
+    <small>© {year} Keshav Mohta</small>
+  </div>
 </footer>

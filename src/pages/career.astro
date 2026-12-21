@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CareerTimeline from '../components/CareerTimeline.astro';
+---
+<SiteLayout title="Career" description="Keshav Mohta's software engineering journey, from PHP and JavaScript to modern frontend engineering and technical leadership.">
+  <section class="page-intro">
+    <p class="eyebrow">Professional journey</p>
+    <h1>Career<span class="accent">.</span></h1>
+    <p>From building database-driven websites in 2009 to creating frontend platforms, component libraries and accessible digital experiences. Here's how my work has evolved.</p>
+  </section>
+  <section class="career-page-section" aria-label="Work experience">
+    <CareerTimeline />
+  </section>
+  <section class="closing-panel">
+    <div><h2>Beyond the day job.</h2><p>I build tools, explore new technologies and share what I learn.</p></div>
+    <div class="closing-links"><a class="button primary" href="/work/">Explore projects →</a><a class="button secondary" href="/talks/">Watch talks</a></div>
+  </section>
+</SiteLayout>

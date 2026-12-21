@@ -1,0 +1,20 @@
+---
+import { career } from '../data/career';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const entries = compact ? career.slice(0, 3) : career;
+---
+<ol class:list={['career-timeline', { 'career-compact': compact }]}>
+  {entries.map((entry) => (
+    <li class="career-entry">
+      <p class="career-period">{entry.period}</p>
+      <article class="career-card">
+        <p class="career-company">{entry.company}</p>
+        <h3>{entry.role}</h3>
+        <p class="career-summary">{entry.summary}</p>
+        {!compact && entry.highlights.length > 0 && <ul class="career-highlights">{entry.highlights.map((point) => <li>{point}</li>)}</ul>}
+        {!compact && <ul class="tag-list" aria-label="Technologies">{entry.stack.map((tech) => <li>{tech}</li>)}</ul>}
+      </article>
+    </li>
+  ))}
+</ol>

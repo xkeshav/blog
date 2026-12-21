@@ -1,21 +1,19 @@
 ---
-import { CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { getReadablePosts, getPublishedPosts } from '../../utils/posts';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.slug },
-		props: post,
-	}));
+  return (await getReadablePosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
 }
-type Props = CollectionEntry<'blog'>;
-
-const post = Astro.props;
-const { Content } = await post.render();
+interface Props { post: CollectionEntry<'blog'>; }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const related = (await getPublishedPosts()).filter((item) => item.id !== post.id);
+const matching = related.filter((item) => item.data.tags.some((tag) => post.data.tags.includes(tag)));
+const recommendations = [...matching, ...related.filter((item) => !matching.includes(item))].slice(0, 2);
 ---
-
-<BlogPost {...post.data}>
-	<h1>{post.data.title}</h1>
-	<Content />
-</BlogPost>
+<BlogPost post={post} headings={headings} related={recommendations}><Content /></BlogPost>

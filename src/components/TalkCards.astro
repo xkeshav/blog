@@ -1,0 +1,21 @@
+---
+import { talks } from '../data/talks';
+---
+<div class="talk-grid">
+  {talks.map((talk) => (
+    <article class="talk-card">
+      <a class:list={['talk-art', 'talk-' + talk.artwork]} href={talk.recording} aria-label={'Watch ' + talk.title + ' on YouTube'}>
+        {talk.artwork === 'colors' && <div class="color-orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>}
+        {talk.artwork === 'runtime' && <div class="runtime-art" aria-hidden="true"><span>deno</span><span>jsr</span></div>}
+        {talk.artwork === 'editor' && <div class="editor-art" aria-hidden="true"><div class="editor-title">● ● ●</div><div class="editor-line"><span></span><span></span></div><div class="editor-line"><span></span><span></span><span></span></div><div class="editor-line"><span></span><span></span></div><div class="editor-line"><span></span><span></span><span></span></div></div>}
+        <span class="talk-play" aria-hidden="true"></span>
+      </a>
+      <div class="talk-copy">
+        <p class="eyebrow">{talk.topic}</p>
+        <h3><a href={talk.recording}>{talk.title}</a></h3>
+        <p>{talk.description}</p>
+        <a class="text-link" href={talk.recording}>Watch talk <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  ))}
+</div>

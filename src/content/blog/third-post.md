@@ -1,8 +1,9 @@
 ---
 title: "All About Regex"
 description: "Regular Expression in depth"
-pubDate: "Mar 15 2023"
+pubDate: "2023-03-15"
 heroImage: "/placeholder-hero.jpg"
+tags: [JavaScript, Regex]
 ---
 
 ## Regular Expression or Regex

@@ -1,58 +1,103 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import Waqt from '../components/Waqt.astro';
+import SiteLayout from './SiteLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import PostCard from '../components/PostCard.astro';
+import { isPublished, readingTime, type Post } from '../utils/posts';
 
-type Props = CollectionEntry<'blog'>['data'];
-
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+interface Props {
+  post: Post;
+  headings: { depth: number; slug: string; text: string }[];
+  related: Post[];
+}
+const { post, headings, related } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, tags } = post.data;
+const sections = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const preview = !isPublished(post);
+const image = heroImage && heroImage !== '/placeholder-hero.jpg' ? heroImage : undefined;
 ---
+<SiteLayout title={title} description={description} image={image} article noindex={preview}>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/blog/">← All writing</a>
+      {preview && <p class="preview-notice">Unpublished local preview</p>}
+      {tags.length > 0 && <ul class="tag-list" aria-label="Topics">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <h1>{title}</h1>
+      <p class="article-description">{description}</p>
+      <div class="article-byline">
+        <div class="mini-mark" aria-hidden="true">xk<span>.</span></div>
+        <div><strong>Keshav Mohta</strong><div class="post-meta"><FormattedDate date={pubDate} /><span aria-hidden="true">·</span><span>{readingTime(post)} min read</span></div></div>
+        {updatedDate && <span class="updated-date">Updated <FormattedDate date={updatedDate} /></span>}
+      </div>
+    </header>
+    {image && <img class="article-hero" src={image} alt={heroAlt ?? ''} />}
+    <div class:list={['article-grid', { 'has-toc': sections.length > 1 }]}>
+      {sections.length > 1 && <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ol>{sections.map((section) => <li class:list={[{ nested: section.depth === 3 }]}><a href={'#' + section.slug}>{section.text}</a></li>)}</ol></nav></aside>}
+      <div class="article-body prose"><slot /><div class="article-end" aria-hidden="true">✳</div></div>
+    </div>
+    <div class="article-bottom"><a class="text-link" href="/blog/">← Back to articles</a><button class="text-link share-button" type="button" hidden>Copy article link</button><span class="sr-only" id="copy-status" role="status"></span></div>
+  </article>
+  {related.length > 0 && <section class="site-section related-section" aria-labelledby="related-title"><div class="section-heading"><div><p class="eyebrow">Keep reading</p><h2 id="related-title">More writing</h2></div></div><div class="post-list">{related.map((item) => <PostCard post={item} />)}</div></section>}
+</SiteLayout>
+<script>
+  const progress = document.querySelector<HTMLElement>('.reading-progress span');
+  const body = document.querySelector<HTMLElement>('.article-body');
+  function updateProgress() {
+    if (!progress || !body) return;
+    const start = body.getBoundingClientRect().top + window.scrollY;
+    const end = start + body.offsetHeight - window.innerHeight + 140;
+    const fraction = Math.max(0, Math.min(1, (window.scrollY - start + 140) / Math.max(1, end - start)));
+    progress.style.transform = 'scaleX(' + fraction + ')';
+  }
+  addEventListener('scroll', updateProgress, { passive: true });
+  addEventListener('resize', updateProgress);
+  updateProgress();
 
-<html lang="en">
-  <head>
-    <BaseHead title={title} description={description} />
-    <style>
-      .title {
-        font-size: 2em;
-        margin: 0.25em 0 0;
+  const share = document.querySelector<HTMLButtonElement>('.share-button');
+  const status = document.querySelector('#copy-status');
+  if (share && navigator.clipboard) {
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        share.textContent = 'Link copied!';
+        if (status) status.textContent = 'Article link copied to clipboard.';
+        setTimeout(() => { share.textContent = 'Copy article link'; }, 2400);
+      } catch {
+        if (status) status.textContent = 'Could not copy link.';
+        share.textContent = 'Unable to copy link';
       }
-      hr {
-        border-top: 1px solid #ddd;
-        margin: 1rem 0;
-      }
-      .created-on,
-      .last-updated-on {
-        font-style: italic;
-      }
-    </style>
-  </head>
-
-  <body>
-    <Header />
-    <main>
-      <article>
-        {heroImage && <img width={720} height={360} src={heroImage} alt="" />}
-        <h1 class="title">{title}</h1>
-        {
-          pubDate && (
-            <div class="created-on">
-              Created on <Waqt date={pubDate} />
-            </div>
-          )
-        }
-        {
-          updatedDate && (
-            <div class="last-updated-on">
-              Last updated on <Waqt date={updatedDate} />
-            </div>
-          )
-        }
-        <hr />
-        <slot />
-      </article>
-    </main>
-    <Footer />
-  </body>
-</html>
+    });
+  }
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    if (!navigator.clipboard) continue;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.before(wrapper);
+    wrapper.append(pre);
+    const button = document.createElement('button');
+    button.className = 'copy-code';
+    button.type = 'button';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label', 'Copy code');
+    wrapper.append(button);
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? pre.textContent ?? '');
+        button.textContent = 'Copied!';
+      } catch { button.textContent = 'Failed'; }
+      setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    });
+  }
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter((heading): heading is HTMLElement => !!heading);
+  function updateToc() {
+    const current = headings.filter((heading) => heading.getBoundingClientRect().top <= 130).at(-1);
+    links.forEach((link) => {
+      if (current && decodeURIComponent(link.hash.slice(1)) === current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', updateToc, { passive: true });
+  updateToc();
+</script>
