@@ -1,18 +1,30 @@
 {
-  "name": "grateful-galaxy",
+  "name": "xkeshav-blog",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "new:post": "node scripts/new-post.mjs",
+    "check": "astro check"
   },
   "dependencies": {
-    "astro": "^2.0.18",
-    "@astrojs/mdx": "^0.17.2",
-    "@astrojs/rss": "^2.1.1",
-    "@astrojs/sitemap": "^1.1.0"
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "astro": "7.5.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
   }
 }

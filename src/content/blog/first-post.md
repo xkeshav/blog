@@ -1,7 +1,7 @@
 ---
 title: "First post"
 description: "First blog post"
-pubDate: "Jul 08 2022"
+pubDate: "2022-07-08"
 heroImage: "/placeholder-hero.jpg"
 ---
 

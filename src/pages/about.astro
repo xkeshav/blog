@@ -1,8 +1,32 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
-
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
-
-<Layout title="About Me" description="about keshav mohta" pubDate={new Date()} updatedDate={new Date()} heroImage="/placeholder-about.jpg">
-  <p>My name is Keshav Mohta and I am from India.</p>
-</Layout>
+<SiteLayout title="About" description="Meet Keshav Mohta, a software engineer and lifelong learner from India.">
+  <section class="page-intro">
+    <p class="eyebrow">A little introduction</p>
+    <h1>Hi, I'm Keshav<span class="accent">.</span></h1>
+    <p>Software engineer, builder, and curious human. Based in India.</p>
+  </section>
+  <div class="about-grid">
+    <section class="about-prose">
+      <h2>Getting to know me</h2>
+      <p>I'm a software engineer who enjoys building things for the web. Over the years, I've worked across frontend development, application architecture, backend services, and developer tooling.</p>
+      <p>I'm particularly interested in JavaScript and TypeScript, component-based interfaces, accessible design, and finding simpler ways to solve technical problems. I'm also exploring Python and what we can build with it.</p>
+      <h2>Why I write</h2>
+      <p>This website is my personal space to share what I learn, document the things I build, and make sense of ideas worth revisiting. Think of it as an ever-growing notebook for the web.</p>
+      <a class="text-link" href="/blog/">Explore my writing →</a>
+    </section>
+    <aside class="about-aside">
+      <div class="profile-panel">
+        <div class="profile-mark" aria-hidden="true">xk<span>.</span></div>
+        <h2>Keshav Mohta</h2>
+        <p>Software engineer · India</p>
+        <hr />
+        <h3>Tools &amp; interests</h3>
+        <ul class="tag-list"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Astro</li><li>Python</li><li>Developer tooling</li></ul>
+        <a class="text-link" href="https://github.com/xkeshav">GitHub profile →</a>
+      </div>
+    </aside>
+  </div>
+  <section class="closing-panel"><div><h2>See what I'm building.</h2><p>Projects, experiments and practical ideas.</p></div><a class="button primary" href="/work/">View projects →</a></section>
+</SiteLayout>

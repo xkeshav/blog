@@ -8,7 +8,7 @@ const fullDate = new Intl.DateTimeFormat('en-us', fullEnglish);
 //const samay = new Intl.DateTimeFormat(hindi, styleOption); // TODO: hindi name display
 ---
 
-<time date={date.toISOString()}>
+<time datetime={date.toISOString()}>
   <p>{fullDate.format(date)}</p>
 </time>
 <style>

@@ -1,8 +1,9 @@
 ---
 title: "Markdown Style Guide"
 description: "Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro."
-pubDate: "Jul 01 2022"
+pubDate: "2022-07-01"
 heroImage: "/placeholder-hero.jpg"
+tags: [Markdown]
 ---
 
 Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.
@@ -33,7 +34,7 @@ Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sap
 
 `![title](/relative/path)`
 
-![This is a placeholder image description](/placeholder-social.jpg)
+![This is a placeholder image description](/placeholder-hero.jpg)
 
 ## Blockquotes
 
