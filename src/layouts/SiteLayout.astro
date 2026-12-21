@@ -29,6 +29,6 @@ interface Props {
         observer.unobserve(entry.target);
       }
     }, { threshold: 0.06 });
-    document.querySelectorAll('.site-section, .community-panel, .closing-panel, .about-grid, .page-projects').forEach((section) => observer.observe(section));
+    document.querySelectorAll('.site-section, .community-panel, .closing-panel, .about-grid, .page-projects, .career-entry').forEach((section) => observer.observe(section));
   }
 </script>

@@ -2,6 +2,8 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import CommunityStats from '../components/CommunityStats.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
+import CareerTimeline from '../components/CareerTimeline.astro';
+import TalkCards from '../components/TalkCards.astro';
 import { profile } from '../data/profile';
 
 const interests = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 'Node.js', 'Python', 'Accessible web design', 'Developer tooling'];
@@ -15,19 +17,19 @@ const interests = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 
   <div class="about-grid">
     <section class="about-prose">
       <h2>Roots, curiosity &amp; code</h2>
-      <p>I come from <strong>Nokha, Bikaner, Rajasthan</strong> — a place in a region famous for its bhujia. Wherever I go, that's home.</p>
-      <p>I've been working with web technologies since 2009, from the fundamentals of HTML, CSS and JavaScript to building modern frontend applications, backend services and developer tools.</p>
+      <p>I come from <strong>Nokha, in the Bikaner district of Rajasthan</strong>, a region famous for its bhujia. Wherever life takes me, those roots are a part of who I am.</p>
+      <p>I began my software development journey in 2009, building websites with PHP, MySQL and JavaScript. Since then, my work has grown to include enterprise frontend applications, accessible user experiences, reusable component libraries and technical leadership.</p>
       <h2>How I think about engineering</h2>
       <p>I like software that is understandable, accessible, and maintainable. I enjoy solving complex problems with simple solutions, making thoughtful decisions about architecture, and exploring new ways to build useful products.</p>
       <p>These days, I work with JavaScript, TypeScript, React, Astro and Python. I'm curious about AI, developer tooling and the intersection of good design and engineering.</p>
       <h2>Sharing what I learn</h2>
-      <p>I believe knowledge becomes more valuable when it's shared. Answering questions on Stack Overflow, publishing small tools to npm, helping people get started with technology, and experimenting in public are ways I contribute.</p>
+      <p>I believe knowledge becomes more valuable when it's shared. Answering questions on Stack Overflow, publishing small tools to npm, helping other developers and giving technical talks are ways I contribute. I use the handle <strong>@xkeshav</strong> across my developer communities.</p>
       <p>Beyond programming, I enjoy conversations about psychology, philosophy and life. This website is my personal notebook: a place for ideas, lessons from work, projects, and things I'm still figuring out.</p>
       <a class="text-link" href="/blog/">Explore my writing →</a>
     </section>
     <aside class="about-aside">
       <div class="profile-panel">
-        <div class="profile-mark" aria-hidden="true">xk<span>.</span></div>
+        <img class="profile-caricature" src="/images/keshav-caricature.webp" width="512" height="512" alt="A friendly illustrated developer holding a laptop, with Rajasthan-inspired architecture in the background" />
         <h2>{profile.name}</h2>
         <p>@{profile.handle} · Software engineer</p>
         <dl class="profile-facts">
@@ -42,6 +44,20 @@ const interests = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 
     </aside>
   </div>
   <CommunityStats />
+  <section class="site-section about-career" aria-labelledby="career-title">
+    <div class="section-heading">
+      <div><h2 id="career-title">My professional journey</h2></div>
+      <a class="text-link" href="/career/">Full timeline <span aria-hidden="true">→</span></a>
+    </div>
+    <CareerTimeline compact />
+  </section>
+  <section class="site-section" aria-labelledby="talks-title">
+    <div class="section-heading">
+      <div><h2 id="talks-title">Technical talks</h2></div>
+      <a class="text-link" href="/talks/">All talks <span aria-hidden="true">→</span></a>
+    </div>
+    <TalkCards />
+  </section>
   <ProfileLinks />
   <section class="closing-panel"><div><h2>See what I'm building.</h2><p>Projects, experiments and practical ideas.</p></div><a class="button primary" href="/work/">View projects →</a></section>
 </SiteLayout>

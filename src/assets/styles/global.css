@@ -71,7 +71,7 @@ em { font-weight: inherit; }
 .header-inner { min-height: 82px; display: flex; align-items: center; gap: 36px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; font-weight: 800; letter-spacing: -.04em; }
 .brand-mark, .mini-mark { display: grid; place-content: center; width: 42px; height: 42px; background: var(--ink); color: var(--paper); border-radius: 12px; font-size: 22px; font-weight: 800; letter-spacing: -.1em; line-height: 1; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
-.brand-mark span, .mini-mark span, .footer-brand span, .profile-mark span { color: #8db99a; }
+.brand-mark span, .mini-mark span, .footer-brand span { color: #8db99a; }
 .brand-name { font-size: .96rem; }
 .site-nav { display: flex; align-items: center; justify-content: center; flex: 1; gap: 30px; }
 .site-nav a { font-size: .875rem; color: var(--muted); text-decoration: none; font-weight: 650; padding-block: 8px; position: relative; white-space: nowrap; }
@@ -203,7 +203,6 @@ em { font-weight: inherit; }
 .about-prose h2:not(:first-child) { margin-top: 40px; }
 .about-prose p { font-size: 1.08rem; line-height: 1.9; color: var(--muted); margin-block: 15px 20px; max-width: 65ch; }
 .profile-panel { border: 1px solid var(--line); border-radius: 14px; padding: 26px; background: var(--surface); }
-.profile-mark { display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -.11em; width: 84px; height: 84px; border-radius: 19px; background: var(--ink); color: var(--paper); margin-bottom: 26px; }
 .profile-panel h2 { font-size: 1.9rem; }
 .profile-panel p { color: var(--muted); font-size: .84rem; margin-top: 7px; }
 .profile-panel hr { border: 0; border-top: 1px solid var(--line); margin-block: 25px; }
@@ -435,4 +434,87 @@ em { font-weight: inherit; }
   .online-grid { grid-template-columns: 1fr; }
   .online-section { padding-block: 5px 35px; }
   .hero-location { gap: 6px; line-height: 1.5; }
+}
+
+/* Career, talks and illustrated profile. */
+.site-nav { gap: clamp(16px, 2vw, 26px); }
+.profile-caricature { width: 100%; max-width: 240px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin: 0 auto 24px; }
+.career-page-section { padding-block: 30px 15px; border-top: 1px solid var(--line); max-width: 930px; }
+.career-timeline { padding: 0; margin: 0; list-style: none; }
+.career-entry { display: grid; grid-template-columns: 180px minmax(0,1fr); column-gap: 32px; position: relative; }
+.career-period { position: relative; font-size: .78rem; font-weight: 750; color: var(--muted); padding-top: 24px; line-height: 1.6; text-align: right; }
+.career-card { border-left: 1px solid var(--line); padding: 20px 0 32px 28px; position: relative; }
+.career-card::before { content: ''; position: absolute; width: 11px; height: 11px; left: -6px; top: 29px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 5px var(--paper); }
+.career-entry:last-child .career-card { padding-bottom: 12px; }
+.career-company { color: var(--accent); font-size: .82rem; font-weight: 800; margin-bottom: 4px; }
+.career-card h3 { font-size: clamp(1.2rem, 2.1vw, 1.55rem); font-weight: 800; letter-spacing: -.035em; }
+.career-summary { color: var(--muted); margin-top: 8px; line-height: 1.75; font-size: .95rem; max-width: 68ch; }
+.career-highlights { padding-left: 19px; color: var(--muted); font-size: .88rem; margin-block: 12px 16px; line-height: 1.75; }
+.career-highlights li + li { margin-top: 5px; }
+.career-highlights li::marker { color: var(--accent); }
+.career-card .tag-list { margin-top: 13px; }
+.career-compact .career-card { padding-block: 14px 24px; }
+.career-compact .career-period { padding-top: 18px; }
+.career-compact .career-card::before { top: 23px; }
+.about-career { padding-top: 12px; }
+.talk-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.talk-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 13px; overflow: hidden; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.talk-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-3px); }
+.talk-art { min-height: 151px; display: grid; place-items: center; overflow: hidden; position: relative; text-decoration: none; }
+.talk-colors { background: #eadacb; color: #664c3d; }
+.talk-runtime { background: #dce7d8; color: #42694f; }
+.talk-editor { background: #dbe5ec; color: #45647a; }
+.talk-art:focus-visible { outline-offset: -4px; }
+.talk-play { position: absolute; width: 32px; height: 32px; border: 1px solid currentColor; background: #ffffff88; border-radius: 50%; top: 12px; right: 12px; display: grid; place-items: center; padding-left: 2px; }
+.talk-play::before { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.color-orbs { position: relative; display: flex; align-items: center; isolation: isolate; }
+.color-orbs i { width: 51px; height: 51px; border: 2px solid #fffefa90; margin-left: -12px; border-radius: 50%; box-shadow: 0 4px 8px #543a2925; }
+.color-orbs i:first-child { margin-left: 0; background: #cb785d; transform: translateY(10px); }
+.color-orbs i:nth-child(2) { background: #dcad62; transform: translateY(-12px); }
+.color-orbs i:nth-child(3) { background: #9eaa77; transform: translateY(10px); }
+.color-orbs i:nth-child(4) { background: #68989d; transform: translateY(-12px); }
+.color-orbs i:nth-child(5) { background: #9c86a5; transform: translateY(10px); }
+.runtime-art { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 800; letter-spacing: -.08em; font-size: 1.65rem; }
+.runtime-art span { padding: 11px 13px; border: 1px solid #a6b79f; border-radius: 9px; box-shadow: 0 5px 13px #28372c15; }
+.runtime-art span:first-child { background: #f1f6ed; color: #27362e; transform: rotate(-7deg); }
+.runtime-art span:last-child { background: #f1d77f; color: #333321; transform: rotate(6deg) translateY(6px); }
+.editor-art { display: grid; gap: 8px; padding: 10px 13px 13px; width: 160px; border-radius: 9px; background: #304653; color: #aebfcd; transform: rotate(-5deg); box-shadow: 0 8px 16px #3f52652e; }
+.editor-title { line-height: 1; font-size: 9px; letter-spacing: 2px; }
+.editor-line { display: flex; gap: 5px; }
+.editor-line span { height: 6px; width: 30%; background: #a6c4b9; border-radius: 2px; }
+.editor-line span:nth-child(2) { width: 38%; background: #d5ab7b; }
+.editor-line span:nth-child(3) { width: 15%; background: #a0b9d1; }
+.editor-line:nth-of-type(3), .editor-line:nth-of-type(5) { padding-left: 14px; }
+.talk-copy { padding: 22px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.talk-copy h3 { font-size: 1.24rem; letter-spacing: -.035em; margin-top: 7px; }
+.talk-copy h3 a { text-decoration: none; }
+.talk-copy h3 a:hover { text-decoration: underline; }
+.talk-copy > p:not(.eyebrow) { flex: 1; color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 8px 0 19px; }
+.talks-page-section { border-top: 1px solid var(--line); border-bottom: 0; padding-top: 28px; }
+@media (max-width: 900px) {
+  .talk-grid { gap: 14px; }
+  .talk-copy { padding: 18px; }
+  .career-entry { grid-template-columns: 150px minmax(0,1fr); gap: 23px; }
+}
+@media (max-width: 680px) {
+  .site-nav { gap: 5px; }
+  .site-nav a { font-size: .79rem; }
+  .profile-caricature { max-width: 180px; }
+  .about-aside { grid-row: 1; }
+  .about-prose h2 { font-size: 2rem; }
+  .career-page-section { padding-top: 14px; }
+  .career-entry { grid-template-columns: minmax(0,1fr); padding-left: 19px; gap: 0; border-left: 1px solid var(--line); margin-left: 5px; }
+  .career-period, .career-compact .career-period { text-align: left; padding-top: 19px; }
+  .career-period::before { content: ''; position: absolute; left: -25px; top: 23px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--paper); }
+  .career-card, .career-compact .career-card { border-left: 0; padding: 7px 0 22px; }
+  .career-card::before { display: none; }
+  .career-summary { font-size: .9rem; }
+  .talk-grid { grid-template-columns: 1fr; gap: 16px; }
+  .talk-art { min-height: 151px; }
+  .talk-copy { padding: 20px; }
+  .about-career .section-heading { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .site-nav { gap: 4px; }
+  .site-nav a { font-size: .71rem; }
 }

@@ -4,6 +4,7 @@ import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SkillConstellation from '../components/SkillConstellation.astro';
 import CommunityStats from '../components/CommunityStats.astro';
+import TalkCards from '../components/TalkCards.astro';
 import { profile } from '../data/profile';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { getPublishedPosts } from '../utils/posts';
@@ -37,6 +38,14 @@ const latest = posts.slice(0, 3);
   </section>
 
   <CommunityStats />
+
+  <section class="site-section" aria-labelledby="talks-title">
+    <div class="section-heading">
+      <div><h2 id="talks-title">Technical talks</h2></div>
+      <a class="text-link" href="/talks/">All talks <span aria-hidden="true">→</span></a>
+    </div>
+    <TalkCards />
+  </section>
 
   <section class="site-section writing-section" aria-labelledby="writing-title">
     <div class="section-heading">
