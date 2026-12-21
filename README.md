@@ -56,6 +56,8 @@ To publish a formerly private post, move a sanitized copy into `src/content/blog
 ## Customize
 
 - `src/data/projects.ts`: project links and descriptions
+- `src/data/profile.ts`: biography, community stats (snapshot) and profile links
+- `src/data/toolkit.ts`: topics in the interactive D3 toolkit graph
 - `src/pages/index.astro`: homepage introduction
 - `src/pages/about.astro`: biography and interests
 - `src/assets/styles/global.css`: shared colors, typography, spacing and components

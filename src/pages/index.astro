@@ -2,6 +2,9 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import SkillConstellation from '../components/SkillConstellation.astro';
+import CommunityStats from '../components/CommunityStats.astro';
+import { profile } from '../data/profile';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { getPublishedPosts } from '../utils/posts';
 import { projects } from '../data/projects';
@@ -13,24 +16,15 @@ const latest = posts.slice(0, 3);
     <div class="hero-intro">
       <p class="eyebrow hero-kicker"><span class="status-dot"></span> Hello, I'm Keshav Mohta</p>
       <h1>Building for<br class="desktop-break" /> the web.<br /><em>Learning always.</em></h1>
-      <p class="hero-description">I'm a software engineer from India, working across the web, developer tools, and the space where good design meets engineering.</p>
+      <p class="hero-description">I'm a software engineer from Rajasthan, India. Building for the web since 2009, sharing what I learn, and making tools that help people.</p>
       <div class="hero-links">
         <a class="button primary" href="/blog/">Explore my writing <span aria-hidden="true">→</span></a>
         <a class="button secondary" href="/work/">View projects <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <aside class="hero-aside">
-      <div class="notebook">
-        <div class="notebook-head"><span>MY FIELD NOTES</span><span class="notebook-symbol" aria-hidden="true">✳</span></div>
-        <div class="notebook-body">
-          <span class="notebook-label">A little of what I do</span>
-          <h2>Make things.<br />Understand things.<br /><em>Share things.</em></h2>
-          <div class="notebook-divider"></div>
-          <p>JavaScript, TypeScript, React, Astro &amp; Python. Always curious about what comes next.</p>
-        </div>
-        <a href="/about/" class="notebook-link">More about me <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="hero-location"><span aria-hidden="true">⌖</span> Based in India <span class="hero-location-divider"></span> Open to learning</div>
+      <SkillConstellation />
+      <div class="hero-location"><span aria-hidden="true">⌖</span> From {profile.hometown} <span class="hero-location-divider"></span> India</div>
     </aside>
   </section>
 
@@ -41,6 +35,8 @@ const latest = posts.slice(0, 3);
     </div>
     <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
   </section>
+
+  <CommunityStats />
 
   <section class="site-section writing-section" aria-labelledby="writing-title">
     <div class="section-heading">

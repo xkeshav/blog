@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+---
+<section class="site-section online-section" aria-labelledby="online-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">One handle, many places</p><h2 id="online-title">Find me as @{profile.handle}.</h2></div>
+  </div>
+  <div class="online-grid">
+    {profile.links.map((link) => (
+      <a class="online-card" href={link.href}>
+        <span class:list={['online-mark', 'online-' + link.color]} aria-hidden="true">{link.mark}</span>
+        <span class="online-copy"><strong>{link.name}</strong><small>{link.description}</small></span>
+        <span class="online-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+</section>
